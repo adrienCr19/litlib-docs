@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>litlib · Literature guide</title><style>*{box-sizing:border-box}html{--bg:#fcfcfa;--ink:#183140;--muted:#596d79;--line:#dce5e5;--soft:#edf4f2;--accent:#006d61;--paper:white;scroll-padding-top:86px;color-scheme:light}
+html.dark{--bg:#0e1e29;--ink:#e2edf0;--muted:#a0b8c0;--line:#304552;--soft:#193541;--accent:#7be2c9;--paper:#122631;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{height:64px;position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:16px;background:#102b3b;color:white;padding:0 4vw}
+header a{font:bold 30px Georgia;color:white;text-decoration:none;letter-spacing:-1px}header small{color:#a0dbd2}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid #ffffff45;border-radius:8px;font-size:14px;padding:6px 12px}
+button:hover{background:#70989e33}#find{margin-left:auto;width:min(340px,38vw);text-align:left;background:#ffffff12;color:#e0ecef}kbd{float:right}
+.wrap{max-width:1400px;margin:auto;display:grid;grid-template-columns:215px minmax(0,1fr) 175px;gap:4vw;padding:0 4vw}
+nav,aside{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:12px 0}
+nav a,aside a{display:block;text-decoration:none;color:var(--muted);padding:7px 10px;font-size:14px;line-height:1.5;border-radius:7px;margin:3px 0}
+aside a{font-size:13px}nav a:hover,aside a:hover,.active{background:var(--soft);color:var(--accent);font-weight:600}
+nav b,aside b,.eyebrow{display:block;font:bold 11px/1.5 system-ui;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:18px 10px 8px}
+nav b:first-child,aside b:first-child{margin-top:6px}
+main{min-width:0}section{padding:42px 0;border-bottom:1px solid var(--line)}h1,h2{font:normal 44px/1.13 Georgia;letter-spacing:-1.45px;margin:0 0 20px}h2{font-size:29px;margin:40px 0 12px;letter-spacing:-.65px}
+.eyebrow{margin:0 0 12px;color:var(--accent)}a{color:var(--accent);text-underline-offset:3px}img{width:100%;display:block;border-radius:15px}section:first-child h1{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+section:first-child p:nth-of-type(2){font-size:18px}section:first-child p:nth-of-type(3) a{display:inline-block;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:14px;background:var(--soft);font-weight:600;margin:4px 0}
+section:first-child strong a{background:var(--accent)!important;color:var(--paper)}
+table{width:100%;border-spacing:0;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}td,th{text-align:left;padding:12px 14px;vertical-align:top}td{border-top:1px solid var(--line)}th,code{background:var(--soft)}th{font-size:13px}tr:hover td{background:var(--soft)}
+code{font: .89em/1.65 Menlo,Consolas,monospace;border-radius:4px;padding:.14em .28em}pre{background:#102b3b;color:#edf9f8;margin:0;padding:17px;overflow:auto;border-radius:0 0 12px 12px}pre code{background:none;padding:0}pre .s1,pre .s2,pre .s{color:#ffe0a5}pre .k,pre .kn,pre .nb{color:#89e3cf}
+.bar{background:#193949;display:flex;align-items:center;justify-content:space-between;border-radius:12px 12px 0 0;color:#bde7df;padding:6px 15px;font:12px monospace}.bar button{padding:4px 10px}
+li{margin:8px 0}section>p:last-child{font-size:13px;margin-top:28px}
+dialog{background:var(--paper);color:var(--ink);padding:16px;width:min(620px,94vw);border:1px solid var(--line);border-radius:16px;margin:12vh auto;max-height:76vh}dialog::backdrop{background:#061c2c99}
+dialog input{background:var(--soft);border:0;padding:12px;border-radius:8px;width:80%}#results a{display:block;padding:12px;border-bottom:1px solid var(--line);text-decoration:none}#results a:hover,#results a:focus{background:var(--soft)}#results span{display:block;color:var(--muted);font-size:14px}
+#menu{display:none}
+@media(max-width:1130px){aside{display:none}.wrap{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:780px){.wrap{display:block}nav{display:none;position:fixed;top:64px;left:0;width:260px;background:var(--paper);padding:18px;box-shadow:0 8px 30px #102b3b33;z-index:3}nav.open,#menu{display:block}header small,kbd{display:none}header{gap:8px}#find{width:auto}h1{font-size:34px}section{padding:26px 0}td,th{padding:8px}table{font-size:13px}button{padding:6px 9px}}
+@media print{header,nav,aside,.bar button{display:none}.wrap{display:block}section{break-before:page}section:first-child{break-before:auto}pre{white-space:pre-wrap}pre,pre *{color:black!important}tr{break-inside:avoid}}
+</style><body id="top"><header><button aria-label="Guide menu" id="menu">☰</button><a href="#top">litlib</a><small>Documentation   /   v0.1.3</small><button id="find">Search <kbd>⌘ K</kbd></button><button id="theme">Dark</button></header><div class="wrap"><nav><b>Get started</b><a href="#guide-1">Overview</a><a href="#guide-2">Quickstart</a><a href="#guide-3">Read one document</a><a href="#guide-4">Identify a work</a><b>Research</b><a href="#guide-5">Search a collection</a><a href="#guide-6">Explore astro-ph</a><a href="#guide-7">Ask and verify</a><b>Reference</b><a href="#guide-8">Quick reference</a></nav><main><section id="guide-1">
+<a id="guide-1-__skip" tabindex="-1"></a>
+<h1 id="guide-1-literature-guide">Literature guide</h1>
+<p><img alt="litlib — From a citation to the evidence" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjEwIj48cmVjdCB3aWR0aD0iODQwIiBoZWlnaHQ9IjIxMCIgZmlsbD0iIzBlMmEzYSIvPjxjaXJjbGUgY3g9IjYzNyIgY3k9IjY1IiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjgxNCIgY3k9IjE3NiIgcj0iMS4yIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3NTciIGN5PSIxNjYiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSIxMTkiIHI9IjEuMSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMjU1IiBjeT0iMTY2IiByPSIwLjQiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjI4IiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9Ijk3IiByPSIwLjgiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjU4NyIgY3k9IjYzIiByPSIwLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjEwNCIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3ODQiIGN5PSI5OSIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI4MTYiIGN5PSIxOCIgcj0iMC40IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2MzIiIGN5PSIxMTMiIHI9IjAuNCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjAuNSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iNDIiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMjk2IiBjeT0iODAiIHI9IjEuMyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNTUyIiBjeT0iMTczIiByPSIwLjkiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE4NiIgY3k9IjE3NiIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzOTIiIGN5PSI3NiIgcj0iMC4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0MjQiIGN5PSI0MiIgcj0iMS4yIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIxNiIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI4MzciIGN5PSIxNTQiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjEwIiBjeT0iMTczIiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjY3IiBjeT0iNzkiIHI9IjAuNyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzEzIiBjeT0iMTIzIiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE4OSIgY3k9IjEyMyIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxNCIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE5MSIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0MTMiIGN5PSI0IiByPSIwLjgiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQyOCIgY3k9IjkzIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjkiIGN5PSIxMTUiIHI9IjAuMyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTg1IiBjeT0iMTU5IiByPSIxLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjIwMSIgY3k9IjMwIiByPSIxLjEiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjgzOSIgY3k9IjExOCIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNjMiIGN5PSIxMzQiIHI9IjAuNiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDczIiBjeT0iMjciIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNzk5IiBjeT0iMjA0IiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjMwMiIgY3k9IjkiIHI9IjAuNyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iOTMiIGN5PSI1MyIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2MjUiIGN5PSI5MiIgcj0iMS4yIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNDgiIGN5PSI3MCIgcj0iMS4yIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1NTgiIGN5PSIyMyIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSI3OCIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjE2MCIgcj0iMC40IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MDUiIGN5PSI3OSIgcj0iMS4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxNjUiIGN5PSIxODQiIHI9IjAuMyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjE1IiBjeT0iMTM2IiByPSIxLjIiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iNjAiIHI9IjEuMCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzUyIiBjeT0iNjQiIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDMxIiBjeT0iMzciIHI9IjAuNCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjUzIiBjeT0iOCIgcj0iMS4xIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNDIiIGN5PSI1MyIgcj0iMC40IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3NDkiIGN5PSIxNDQiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjQ1IiBjeT0iMjAxIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE3MiIgY3k9IjExMSIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjEwNyIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0NjQiIGN5PSIxNTgiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNTM0IiBjeT0iMTE2IiByPSIxLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjcwNSIgY3k9IjE4NiIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyODAiIGN5PSI3NCIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIyOCIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1NDQiIGN5PSI0NSIgcj0iMC45IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1MTEiIGN5PSI4NiIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1MDMiIGN5PSI2OSIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1NjEiIGN5PSIxMjgiIHI9IjAuNyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iODA0IiBjeT0iMjAzIiByPSIxLjEiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjcxMSIgY3k9IjE1MCIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3NzciIGN5PSI3OCIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MjEiIGN5PSIxNzEiIHI9IjAuNiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDk3IiBjeT0iNjciIHI9IjEuMSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNzA3IiBjeT0iMTgzIiByPSIwLjYiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjM0OCIgY3k9IjE2NiIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxMSIgY3k9IjEyMSIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSI4MyIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0NzQiIGN5PSI3MyIgcj0iMS4xIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2NjIiIGN5PSIxNzIiIHI9IjEuMSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzU2IiBjeT0iNzAiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNzU1IiBjeT0iMTA0IiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE3NiIgY3k9IjE3NiIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNzMiIGN5PSI4NSIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1NDIiIGN5PSI0MiIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNzAiIGN5PSIxMjIiIHI9IjAuNiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iODAiIGN5PSIxODQiIHI9IjEuMCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDI2IiBjeT0iNDMiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNTk0IiBjeT0iMTMyIiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQzMCIgY3k9Ijc3IiByPSIwLjkiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjE2MyIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyOCIgY3k9IjUwIiByPSIwLjUiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjE1OSIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyMjQiIGN5PSIxOTQiIHI9IjEuMCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjQ2IiBjeT0iMTgzIiByPSIwLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ4MiIgY3k9IjU3IiByPSIwLjUiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjEzNiIgY3k9IjI4IiByPSIwLjYiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE4NSIgY3k9IjEyMyIgcj0iMC41IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjEwNiIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzODkiIGN5PSIxNjkiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjA0IiBjeT0iNTIiIHI9IjAuNSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzgyIiBjeT0iMCIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyODUiIGN5PSIxMDQiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNzA1IiBjeT0iMTQwIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMTQwIiByPSIwLjkiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9Ijk3IiBjeT0iNzUiIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzQ3IiBjeT0iMTQ4IiByPSIwLjYiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjM2MCIgY3k9IjIwOSIgcj0iMC40IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0MTkiIGN5PSIyMDgiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNTUxIiBjeT0iOTQiIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTUyIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ4OCIgY3k9IjUwIiByPSIxLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjYyMyIgY3k9IjIzIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjY3NyIgY3k9IjAiIHI9IjAuNyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzMzIiBjeT0iMTQ0IiByPSIxLjIiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjU1MiIgY3k9IjM2IiByPSIwLjYiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjU3NyIgY3k9Ijk2IiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjIzMSIgY3k9IjEyNiIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MjUiIGN5PSI5NyIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxNjIiIGN5PSIxNTIiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNzU4IiBjeT0iNzciIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDI1IiBjeT0iNSIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzMTQiIGN5PSIxMjUiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTQ2IiBjeT0iMTIyIiByPSIwLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjY3NSIgY3k9IjE1OSIgcj0iMS4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyNTEiIGN5PSI3NSIgcj0iMC4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIxMzkiIGN5PSIxMDAiIHI9IjAuMyIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNTQ1IiBjeT0iMTQzIiByPSIwLjYiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ4NSIgY3k9IjIwMCIgcj0iMC4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSI2OCIgcj0iMS4xIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MzgiIGN5PSI3MyIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2MjIiIGN5PSIxMjEiIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjE4IiBjeT0iMTkwIiByPSIxLjIiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTk0IiByPSIwLjQiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjI4OSIgY3k9IjEzNiIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2MjgiIGN5PSI3NSIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjExOCIgcj0iMC42IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI2OTgiIGN5PSIxOTAiIHI9IjEuMSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iOSIgcj0iMC4zIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1NjYiIGN5PSIxMTYiIHI9IjEuMCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTEwIiBjeT0iMTc1IiByPSIwLjgiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMTA5IiByPSIxLjEiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQzNyIgY3k9IjE1MiIgcj0iMC45IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MjUiIGN5PSIxNjEiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzk0IiBjeT0iMTIxIiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjczNiIgY3k9IjUwIiByPSIxLjIiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ3NiIgY3k9IjE5NCIgcj0iMC40IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzIiBjeT0iMTc3IiByPSIxLjEiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjU5NiIgY3k9IjczIiByPSIwLjkiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9Ijc5IiByPSIwLjQiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjQ4OSIgY3k9IjE3NyIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI1MDkiIGN5PSI4NCIgcj0iMC44IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI0MzUiIGN5PSIxNDkiIHI9IjAuOCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSIxNyIgcj0iMS4wIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMDkiIHI9IjAuNCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSIxNjkiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMTg0IiByPSIwLjciIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iMTAzIiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzEiIHI9IjEuMSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iMTU3IiByPSIwLjkiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjExMyIgY3k9IjE4MiIgcj0iMS4yIiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIyOTkiIGN5PSIxODAiIHI9IjEuMiIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iMTUzIiBjeT0iNDYiIHI9IjAuOSIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGNpcmNsZSBjeD0iNDIzIiBjeT0iMjA1IiByPSIwLjUiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjYzNyIgY3k9IjU0IiByPSIwLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE2OSIgcj0iMC43IiBmaWxsPSIjOWNkYWQ3IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSI3MyIgY3k9IjcxIiByPSIwLjQiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjU4OSIgY3k9IjMwIiByPSIxLjAiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjYzOCIgY3k9IjM0IiByPSIwLjMiIGZpbGw9IiM5Y2RhZDciIG9wYWNpdHk9Ii40NSIvPjxjaXJjbGUgY3g9IjkzIiBjeT0iODAiIHI9IjEuMCIgZmlsbD0iIzljZGFkNyIgb3BhY2l0eT0iLjQ1Ii8+PGVsbGlwc2UgY3g9IjY2NSIgY3k9IjEwNCIgcng9Ijg1IiByeT0iMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyY2ZiZCIgc3Ryb2tlLW9wYWNpdHk9Ii40NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTUzIDY2NSAxMDQpIi8+PGVsbGlwc2UgY3g9IjY2NSIgY3k9IjEwNCIgcng9IjEwNyIgcnk9IjQyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MmNmYmQiIHN0cm9rZS1vcGFjaXR5PSIuNDYiIHRyYW5zZm9ybT0icm90YXRlKC00MCA2NjUgMTA0KSIvPjxlbGxpcHNlIGN4PSI2NjUiIGN5PSIxMDQiIHJ4PSIxMjkiIHJ5PSI0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzJjZmJkIiBzdHJva2Utb3BhY2l0eT0iLjQ2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjcgNjY1IDEwNCkiLz48ZWxsaXBzZSBjeD0iNjY1IiBjeT0iMTA0IiByeD0iMTUxIiByeT0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcyY2ZiZCIgc3Ryb2tlLW9wYWNpdHk9Ii40NiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDY2NSAxMDQpIi8+PGVsbGlwc2UgY3g9IjY2NSIgY3k9IjEwNCIgcng9IjE3MyIgcnk9IjYzIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MmNmYmQiIHN0cm9rZS1vcGFjaXR5PSIuNDYiIHRyYW5zZm9ybT0icm90YXRlKC0xIDY2NSAxMDQpIi8+PGVsbGlwc2UgY3g9IjY2NSIgY3k9IjEwNCIgcng9IjE5NSIgcnk9IjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MmNmYmQiIHN0cm9rZS1vcGFjaXR5PSIuNDYiIHRyYW5zZm9ybT0icm90YXRlKDEyIDY2NSAxMDQpIi8+PGVsbGlwc2UgY3g9IjY2NSIgY3k9IjEwNCIgcng9IjIxNyIgcnk9Ijc3IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MmNmYmQiIHN0cm9rZS1vcGFjaXR5PSIuNDYiIHRyYW5zZm9ybT0icm90YXRlKDI1IDY2NSAxMDQpIi8+PGNpcmNsZSBjeD0iNjY1IiBjeT0iMTA0IiByPSIyNCIgZmlsbD0iI2ZmYzM3YSIgb3BhY2l0eT0iLjE2Ii8+PGNpcmNsZSBjeD0iNjY1IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iI2ZmYzM3YSIvPjxjaXJjbGUgY3g9IjU0MiIgY3k9IjEyMyIgcj0iMTIiIGZpbGw9IiNmZmMzN2EiIG9wYWNpdHk9Ii4xNiIvPjxjaXJjbGUgY3g9IjU0MiIgY3k9IjEyMyIgcj0iNiIgZmlsbD0iI2ZmYzM3YSIvPjxjaXJjbGUgY3g9IjcyOCIgY3k9IjUyIiByPSIxNCIgZmlsbD0iI2ZmYzM3YSIgb3BhY2l0eT0iLjE2Ii8+PGNpcmNsZSBjeD0iNzI4IiBjeT0iNTIiIHI9IjciIGZpbGw9IiNmZmMzN2EiLz48Y2lyY2xlIGN4PSI3OTMiIGN5PSIxNTEiIHI9IjEwIiBmaWxsPSIjZmZjMzdhIiBvcGFjaXR5PSIuMTYiLz48Y2lyY2xlIGN4PSI3OTMiIGN5PSIxNTEiIHI9IjUiIGZpbGw9IiNmZmMzN2EiLz48Y2lyY2xlIGN4PSI2MTAiIGN5PSIzNiIgcj0iOCIgZmlsbD0iI2ZmYzM3YSIgb3BhY2l0eT0iLjE2Ii8+PGNpcmNsZSBjeD0iNjEwIiBjeT0iMzYiIHI9IjQiIGZpbGw9IiNmZmMzN2EiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZmlsbD0iIzhkZTRkMCIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtc2l6ZT0iMTQiPjx0ZXh0IHg9IjM4IiB5PSI1MCI+TElUTElCICAgLyAgIHYwLjEuMzwvdGV4dD48L2c+PGcgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZpbGw9IndoaXRlIj48dGV4dCB4PSIzNiIgeT0iMTEyIj5Gcm9tIGEgY2l0YXRpb248L3RleHQ+PHRleHQgeD0iMzYiIHk9IjE2MSI+dG8gdGhlIGV2aWRlbmNlLjwvdGV4dD48L2c+PC9zdmc+"/></p>
+<p>Use litlib to find a paper, see how others cite it and check the original passage. Start with a single document on your Mac, search a curated collection such as FLAMINGO, or query the wider astro-ph index.</p>
+<p><strong><a href="#guide-2">Install on macOS</a></strong> · <a href="#guide-8">Find a command</a> · <a href="#guide-8-troubleshooting">Troubleshooting</a></p>
+<h2 id="guide-1-choose-a-starting-point">Choose a starting point</h2>
+<table>
+<thead>
+<tr>
+<th>What you have</th>
+<th>What to do</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Python environment</td>
+<td><a href="#guide-2">Install and try litlib</a></td>
+<td>A parsed example, without a server</td>
+</tr>
+<tr>
+<td>An arXiv source or Markdown file</td>
+<td><a href="#guide-3">Read one document</a></td>
+<td>TeX for searching or sentence–entry pairs</td>
+</tr>
+<tr>
+<td>A printed reference</td>
+<td><a href="#guide-4">Identify a work</a></td>
+<td>Candidates and agreement evidence</td>
+</tr>
+<tr>
+<td>A collection index</td>
+<td><a href="#guide-5">Search and verify</a></td>
+<td>Paper cards, addresses and direct quotations</td>
+</tr>
+<tr>
+<td>An astro-ph index or service</td>
+<td><a href="#guide-6">Explore the field</a></td>
+<td>Neighbours and citation contexts</td>
+</tr>
+<tr>
+<td>A research question</td>
+<td><a href="#guide-7">Ask across papers</a></td>
+<td>A model response with checked quotations</td>
+</tr>
+
+</tbody>
+</table>
+<h2 id="guide-1-what-a-citation-tells-you">What a citation tells you</h2>
+<p>Suppose paper B cites paper A while discussing gas fractions. The edge goes from B to A. Its sentence belongs to B. That sentence tells you how B used A. To establish what A measured, read A itself and save the address of the relevant passage.</p>
+<p>The same distinction matters for automated extraction. A marker such as [3] may point unambiguously to the third bibliography entry while the identity of that entry remains uncertain.</p>
+
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-2">
+<a id="guide-2-__skip" tabindex="-1"></a>
+<h1 id="guide-2-install-and-try-litlib">Install and try litlib</h1>
+<h2 id="guide-2-macos-quickstart">macOS quickstart</h2>
+<p>Use Python 3.11 or later. The package is distributed privately. If you have access, open your supplied package directory in Terminal and follow the steps below. The examples run on your own computer.</p>
+
+<p>Run these commands in the directory containing <code>pyproject.toml</code>. If an environment already exists, start at the activation line.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="guide-2-__span-1-1">python3<span class="w"> </span>--version
+</span><span id="guide-2-__span-1-2">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</span><span id="guide-2-__span-1-3"><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</span><span id="guide-2-__span-1-4">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+</span><span id="guide-2-__span-1-5">python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import litlib; print(litlib.__version__)"</span>
+</span><span id="guide-2-__span-1-6">lit<span class="w"> </span>--help
+</span></code></pre></div>
+<p>The last two commands should show the installed version and the command list. In a new terminal, return to the checkout and activate the environment again. On Windows, use <code>python -m venv .venv</code> and <code>.\.venv\Scripts\Activate.ps1</code> in PowerShell.</p>
+<h2 id="guide-2-first-run-without-data-files">First run without data files</h2>
+<p>Save this as <code>demo.py</code> and run <code>python demo.py</code>. It uses a synthetic document and prints the body units and their original character ranges.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-2-__span-2-1"><span class="kn">from</span><span class="w"> </span><span class="nn">litlib.mdtext.pairs</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_markdown</span>
+</span><span id="guide-2-__span-2-2">
+</span><span id="guide-2-__span-2-3"><span class="n">text</span> <span class="o">=</span> <span class="s2">"# Results</span><span class="se">\n\n</span><span class="s2">We measured gas fractions in three mass bins."</span>
+</span><span id="guide-2-__span-2-4"><span class="n">doc</span> <span class="o">=</span> <span class="n">extract_markdown</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span id="guide-2-__span-2-5"><span class="k">assert</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="n">text</span>
+</span><span id="guide-2-__span-2-6"><span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">units</span><span class="p">:</span>
+</span><span id="guide-2-__span-2-7">    <span class="nb">print</span><span class="p">(</span><span class="n">unit</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">],</span> <span class="n">unit</span><span class="p">[</span><span class="s2">"addr"</span><span class="p">],</span> <span class="n">text</span><span class="p">[</span><span class="n">unit</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]:</span><span class="n">unit</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]])</span>
+</span><span id="guide-2-__span-2-8"><span class="nb">print</span><span class="p">(</span><span class="s2">"Pairs"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">pairs</span><span class="o">.</span><span class="n">pairs</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Expect zero citation pairs because the example has no bibliography. Add a real paper as described in <a href="#guide-3">Read one document</a> to inspect its citations.</p>
+<h2 id="guide-2-optional-installations">Optional installations</h2>
+<table>
+<thead>
+<tr>
+<th>Command from the checkout</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -m pip install ".[semantic]"</code></td>
+<td>NumPy for semantic retrieval</td>
+</tr>
+<tr>
+<td><code>python -m pip install ".[mcp]"</code></td>
+<td>MCP server dependencies</td>
+</tr>
+<tr>
+<td><code>python -m pip install -e ".[dev]"</code></td>
+<td>Editable development install with pytest and NumPy</td>
+</tr>
+</tbody>
+</table>
+<p>Installing the package supplies the <code>lit</code> command. Obtain a collection index, a field index or a service URL separately if your workflow needs one. If <code>lit</code> is missing, check that the environment is active and run <code>python -m pip show litlib</code>.</p>
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-3">
+<a id="guide-3-__skip" tabindex="-1"></a>
+<h1 id="guide-3-read-one-document">Read one document</h1>
+<h2 id="guide-3-turn-arxiv-bytes-into-searchable-tex">Turn arXiv bytes into searchable TeX</h2>
+<p>Start with the raw e-print saved as <code>source.bin</code>. This example writes to a fresh temporary directory and leaves it available for inspection.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-3-__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="guide-3-__span-0-2"><span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkdtemp</span>
+</span><span id="guide-3-__span-0-3"><span class="kn">from</span><span class="w"> </span><span class="nn">litlib.eprint</span><span class="w"> </span><span class="kn">import</span> <span class="n">process</span>
+</span><span id="guide-3-__span-0-4">
+</span><span id="guide-3-__span-0-5"><span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span id="guide-3-__span-0-6"><span class="n">aid</span> <span class="o">=</span> <span class="s2">"2306.04024"</span>
+</span><span id="guide-3-__span-0-7"><span class="n">kind</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">raw_size</span><span class="p">,</span> <span class="n">digest</span><span class="p">,</span> <span class="n">note</span> <span class="o">=</span> <span class="n">process</span><span class="p">(</span>
+</span><span id="guide-3-__span-0-8">    <span class="n">aid</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"source.bin"</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">(),</span> <span class="n">out</span>
+</span><span id="guide-3-__span-0-9"><span class="p">)</span>
+</span><span id="guide-3-__span-0-10"><span class="nb">print</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">raw_size</span><span class="p">,</span> <span class="n">digest</span><span class="p">,</span> <span class="n">note</span><span class="p">)</span>
+</span><span id="guide-3-__span-0-11"><span class="n">paper</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="n">aid</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"paper.tex"</span>
+</span><span id="guide-3-__span-0-12"><span class="k">if</span> <span class="n">paper</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span id="guide-3-__span-0-13">    <span class="nb">print</span><span class="p">(</span><span class="n">paper</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)[:</span><span class="mi">500</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Use the actual ID of your input. The directory contains the original bytes as <code>eprint.&lt;ext&gt;</code> and extracted text files under <code>src/</code> where available. For TeX sources, <code>paper.tex</code> combines the main file with included inputs and appends compiled bibliographies. Check <code>kind</code> and <code>note</code> before assuming there is TeX. A PDF-only submission has no TeX source to inline.</p>
+<h2 id="guide-3-extract-citations-from-markdown">Extract citations from Markdown</h2>
+<p>This is an independent input path. Supply Markdown directly, including its reference list.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-3-__span-1-1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="guide-3-__span-1-2"><span class="kn">from</span><span class="w"> </span><span class="nn">litlib.mdtext.pairs</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_markdown</span>
+</span><span id="guide-3-__span-1-3">
+</span><span id="guide-3-__span-1-4"><span class="n">text</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"document.md"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span id="guide-3-__span-1-5"><span class="n">doc</span> <span class="o">=</span> <span class="n">extract_markdown</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span id="guide-3-__span-1-6"><span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">bibliography_source</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">pairs</span><span class="o">.</span><span class="n">census</span><span class="p">)</span>
+</span><span id="guide-3-__span-1-7"><span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">pairs</span><span class="o">.</span><span class="n">pairs</span><span class="p">[:</span><span class="mi">5</span><span class="p">]:</span>
+</span><span id="guide-3-__span-1-8">    <span class="nb">print</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+</span><span id="guide-3-__span-1-9"><span class="nb">print</span><span class="p">(</span><span class="s2">"Unresolved markers"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">pairs</span><span class="o">.</span><span class="n">unresolved</span><span class="p">))</span>
+</span></code></pre></div>
+<p>If you already have paperparse output, pass <code>references=rows</code> where <code>rows</code> is the value of the JSON object's <code>references</code> key. Omitting this argument lets the reader find entries in the text. An empty list explicitly supplies zero entries.</p>
+<p>A short bibliography can trigger <code>bibliography_not_found</code> even when some pairs exist. Inspect the census and unresolved markers together. Captions and running heads within a reference list can be mistaken for entries. Preserve the original text when using offsets, since editing whitespace moves character positions.</p>
+<p>Next, <a href="#guide-4">identify the cited work</a>.</p>
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-4">
+<a id="guide-4-__skip" tabindex="-1"></a>
+<h1 id="guide-4-identify-a-work">Identify a work</h1>
+<p>A citation marker selects an entry in the paper's own bibliography. Identification links that printed entry to an external record. Keep the two decisions separate so that you can investigate a wrong match.</p>
+<h2 id="guide-4-parse-a-printed-entry">Parse a printed entry</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-4-__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">litlib.identify.entry</span><span class="w"> </span><span class="kn">import</span> <span class="n">entry_from_text</span>
+</span><span id="guide-4-__span-0-2">
+</span><span id="guide-4-__span-0-3"><span class="n">entry</span><span class="p">,</span> <span class="n">cut</span> <span class="o">=</span> <span class="n">entry_from_text</span><span class="p">(</span>
+</span><span id="guide-4-__span-0-4">    <span class="s2">"Einstein, A. 1905, Annalen der Physik, 322, 891."</span><span class="p">,</span>
+</span><span id="guide-4-__span-0-5">    <span class="n">entry_id</span><span class="o">=</span><span class="s2">"ref-7"</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s2">"7"</span>
+</span><span id="guide-4-__span-0-6"><span class="p">)</span>
+</span><span id="guide-4-__span-0-7"><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+</span><span id="guide-4-__span-0-8"><span class="nb">print</span><span class="p">(</span><span class="s2">"Truncated at appendix heading"</span><span class="p">,</span> <span class="n">cut</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Assign a stable local <code>entry_id</code>. Leave <code>number</code> empty for an author–year list. Use <code>entry_from_row</code> or <code>entry_from_bib</code> if the entry already has structure.</p>
+
+
+
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-5">
+<a id="guide-5-__skip" tabindex="-1"></a>
+<h1 id="guide-5-search-a-collection">Search a collection</h1>
+<p>Point <code>LIT_INDEX</code> at an existing <code>library.sqlite</code>. In PowerShell use <code>$env:LIT_INDEX = "C:\data\index\library.sqlite"</code>. In a POSIX shell use <code>export LIT_INDEX=/data/index/library.sqlite</code>. Alternatively, put <code>--index PATH</code> before the subcommand.</p>
+<h2 id="guide-5-find-a-paper-and-read-its-methods">Find a paper and read its methods</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="guide-5-__span-0-1">lit<span class="w"> </span>status
+</span><span id="guide-5-__span-0-2">lit<span class="w"> </span>search<span class="w"> </span><span class="s2">"gas fractions"</span><span class="w"> </span>--scope<span class="w"> </span>papers<span class="w"> </span>-k<span class="w"> </span><span class="m">10</span>
+</span><span id="guide-5-__span-0-3">lit<span class="w"> </span>search<span class="w"> </span><span class="s2">"gas fractions"</span><span class="w"> </span>--scope<span class="w"> </span>text<span class="w"> </span>--year<span class="w"> </span><span class="m">2024</span>-
+</span></code></pre></div>
+<p>Use a paper key returned by your index for the following commands. The example assumes the collection includes 2306.04024. Choose a section number from its outline.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="guide-5-__span-1-1">lit<span class="w"> </span>show<span class="w"> </span><span class="m">2306</span>.04024
+</span><span id="guide-5-__span-1-2">lit<span class="w"> </span>outline<span class="w"> </span><span class="m">2306</span>.04024
+</span><span id="guide-5-__span-1-3">lit<span class="w"> </span><span class="nb">read</span><span class="w"> </span><span class="m">2306</span>.04024<span class="w"> </span><span class="m">4</span>.2<span class="w"> </span>--max-chars<span class="w"> </span><span class="m">8000</span>
+</span><span id="guide-5-__span-1-4">lit<span class="w"> </span>grep<span class="w"> </span><span class="s2">"gas fractions?"</span><span class="w"> </span>--key<span class="w"> </span><span class="m">2306</span>.04024
+</span></code></pre></div>
+<p>The card shows whether full text is available. If only an abstract is indexed, an empty text search does not rule out a discussion in the paper.</p>
+<h2 id="guide-5-follow-the-evidence">Follow the evidence</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lit cites 2306.04024 --section 4.2</code></td>
+<td>Sources cited in that section</td>
+</tr>
+<tr>
+<td><code>lit cited-by 2306.04024 -k 20</code></td>
+<td>Other collection papers discussing this one</td>
+</tr>
+<tr>
+<td><code>lit related 2306.04024</code></td>
+<td>Shared references and co-citation leads</td>
+</tr>
+<tr>
+<td><code>lit quote 2306.04024 "gas fractions"</code></td>
+<td>Occurrences of the exact phrase</td>
+</tr>
+</tbody>
+</table>
+<p>For a reported gas fraction, read the surrounding paragraph. Record the mass range, aperture and redshift alongside the number. Follow the reference back to the measurement paper if the passage is summarising earlier results.</p>
+
+
+
+
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-6">
+<a id="guide-6-__skip" tabindex="-1"></a>
+<h1 id="guide-6-explore-astro-ph">Explore astro-ph</h1>
+<p>Use the field when a collection is too narrow. The index combines paper metadata, citation edges, citing sentences and abstract vectors. Coverage follows the snapshot used to build it.</p>
+<h2 id="guide-6-select-a-backend">Select a backend</h2>
+<p><code>open_field()</code> reads <code>LITLIB_FIELD</code>. A directory selects a local <code>Field</code> and an HTTP(S) URL selects <code>RemoteField</code>. The default directory is <code>$HOME/litlib-data/astroph</code>.</p>
+<ul>
+<li><strong>Local</strong> — Install the semantic extra and obtain the built field index. A missing index raises <code>FieldUnavailable</code> when queried.</li>
+<li>Remote — Ask your provider for a configured field connection.</li>
+</ul>
+<h2 id="guide-6-from-neighbours-to-evidence">From neighbours to evidence</h2>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-6-__span-0-1"><span class="kn">from</span><span class="w"> </span><span class="nn">litlib.field</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_field</span>
+</span><span id="guide-6-__span-0-2">
+</span><span id="guide-6-__span-0-3"><span class="n">field</span> <span class="o">=</span> <span class="n">open_field</span><span class="p">()</span>
+</span><span id="guide-6-__span-0-4"><span class="n">aid</span> <span class="o">=</span> <span class="s2">"2306.04024"</span>
+</span><span id="guide-6-__span-0-5"><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">card</span><span class="p">(</span><span class="n">aid</span><span class="p">))</span>
+</span><span id="guide-6-__span-0-6"><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">similar</span><span class="p">(</span><span class="n">aid</span><span class="p">))</span>
+</span><span id="guide-6-__span-0-7"><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">cited_for</span><span class="p">(</span><span class="n">aid</span><span class="p">,</span> <span class="n">query</span><span class="o">=</span><span class="s2">"gas fractions"</span><span class="p">))</span>
+</span></code></pre></div>
+<p><code>similar</code> uses stored vectors and needs no new model call. <code>cited_for</code> retrieves sentences from papers citing the target. Pick a citing ID from those results and inspect its surrounding text with <code>field.fulltext(citing_id)</code>. Then compare the interpretation with <code>field.fulltext(aid)</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="guide-6-__span-1-1"><span class="n">query</span> <span class="o">=</span> <span class="s2">"baryonic suppression of the matter power spectrum"</span>
+</span><span id="guide-6-__span-1-2"><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+</span><span id="guide-6-__span-1-3"><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">aid</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+</span></code></pre></div>
+<p>The second search adds retrieval routes among papers citing the seed. For a strict list of incoming edges use <code>field.citing(aid)</code>. For outgoing edges use <code>field.references(aid)</code>.</p>
+
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-7">
+<a id="guide-7-__skip" tabindex="-1"></a>
+<h1 id="guide-7-ask-and-verify">Ask and verify</h1>
+
+<h2 id="guide-7-choose-the-question">Choose the question</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="guide-7-__span-0-1">lit<span class="w"> </span>ask<span class="w"> </span><span class="s2">"Which observables were used for calibration?"</span><span class="w"> </span>--paper<span class="w"> </span><span class="m">2306</span>.04024
+</span><span id="guide-7-__span-0-2">lit<span class="w"> </span>ask<span class="w"> </span><span class="s2">"How are group gas fractions measured?"</span><span class="w"> </span>--mode<span class="w"> </span>survey
+</span><span id="guide-7-__span-0-3">lit<span class="w"> </span>ask<span class="w"> </span><span class="s2">"Has this aperture choice been tested?"</span><span class="w"> </span>--mode<span class="w"> </span>scope<span class="w"> </span>--paper<span class="w"> </span><span class="m">2306</span>.04024
+</span></code></pre></div>
+<p>In answer mode, <code>--paper</code> directs the engine to read the specified papers. Survey mode collects relevant work. Scope mode assesses coverage. A gap in the returned evidence cannot establish novelty. A “not given” verdict indicates the judging step did not run.</p>
+<p>To search the wider field, use <code>--corpus astro-ph</code> after <a href="#guide-6">configuring the field</a>. Add <code>--collection flamingo</code> to include the collection. Bound a run with <code>--max-calls</code>, <code>--max-tokens</code> and <code>--wall</code>. The <code>--chars</code> option limits printed output.</p>
+<h2 id="guide-7-inspect-existing-questions">Inspect existing questions</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="guide-7-__span-1-1">lit<span class="w"> </span>questions<span class="w"> </span>--status<span class="w"> </span>open<span class="w"> </span>--search<span class="w"> </span><span class="s2">"gas"</span>
+</span><span id="guide-7-__span-1-2">lit<span class="w"> </span>groups<span class="w"> </span>--search<span class="w"> </span><span class="s2">"gas"</span>
+</span><span id="guide-7-__span-1-3">lit<span class="w"> </span>ask<span class="w"> </span><span class="s2">"What answers this question?"</span><span class="w"> </span>--id<span class="w"> </span>arxiv:2306.04024/q2
+</span></code></pre></div>
+<p>Use an ID actually returned by your question index. Groups cover questions raised by multiple papers.</p>
+<h2 id="guide-7-check-a-draft">Check a draft</h2>
+<p>Run <code>lit verify draft.md</code> on a draft using the library's reference addresses. The checker tests whether references exist, quotations occur at the stated addresses and numbers appear in the quotations. With <code>--log</code> and <code>--session</code>, check whether the session read those addresses. Review units and interpretation yourself. A matching number could be an uncertainty or a comparison value.</p>
+
+<p><a href="#top">Back to contents ↑</a></p></section><section id="guide-8">
+<a id="guide-8-__skip" tabindex="-1"></a>
+<h1 id="guide-8-quick-reference">Quick reference</h1>
+<h2 id="guide-8-choose-the-right-data">Choose the right data</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Required input</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract citation markers</td>
+<td>Markdown and its bibliography</td>
+<td><code>extract_markdown(text)</code></td>
+</tr>
+<tr>
+<td>Search a curated collection</td>
+<td>Collection SQLite index</td>
+<td><code>lit status</code></td>
+</tr>
+<tr>
+<td>Look up an astro-ph paper</td>
+<td>Field directory or service</td>
+<td><code>open_field().card("2306.04024")</code></td>
+</tr>
+<tr>
+<td>Ask a model</td>
+<td>Literature access and endpoint registry</td>
+<td>Inspect <code>lit ask --help</code> first</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+<h2 id="guide-8-follow-a-claim">Follow a claim</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does this paper cite?</td>
+<td><code>field.references(aid)</code></td>
+</tr>
+<tr>
+<td>Who cites this paper?</td>
+<td><code>field.citing(aid)</code></td>
+</tr>
+<tr>
+<td>Why do they cite it?</td>
+<td><code>field.cited_for(aid, query="gas fractions")</code></td>
+</tr>
+<tr>
+<td>Where can I check the statement?</td>
+<td><code>field.fulltext(aid)</code></td>
+</tr>
+<tr>
+<td>Which collection papers discuss this?</td>
+<td><code>lit search "gas fractions" --scope text</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, a later paper may use a simulated gas fraction as a comparison. Record the citing passage, then check the measurement definition in the original. Compare aperture, mass bin and redshift before combining values.</p>
+<h2 id="guide-8-troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lit: command not found</code></td>
+<td>Activate the environment and run <code>python -m pip show litlib</code>.</td>
+</tr>
+<tr>
+<td>No collection index</td>
+<td>Set <code>LIT_INDEX</code> to the SQLite file. <code>LIT_COLLECTION</code> instead points to the parent of <code>literature/</code> for builds.</td>
+</tr>
+<tr>
+<td><code>FieldUnavailable</code></td>
+<td>Check the error message, then verify the local index directory or remote URL and key file.</td>
+</tr>
+<tr>
+<td>Metadata works, text fails</td>
+<td>Check e-print availability and write access to <code>LITLIB_FIELD_CACHE</code>.</td>
+</tr>
+<tr>
+<td>Similarity works, query embedding fails</td>
+<td>Check access to the configured embedder. Stored paper vectors can work independently.</td>
+</tr>
+<tr>
+<td>No extracted pairs</td>
+<td>Inspect <code>doc.pairs.census</code> and <code>doc.pairs.unresolved</code> alongside the bibliography.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#guide-6">Field examples</a> · <a href="#guide-5">Collection commands</a> · <a href="#guide-7">Question answering</a></p>
+<p><a href="#top">Back to contents ↑</a></p></section></main><aside></aside></div><dialog aria-label="Search documentation"><input aria-label="Search" autofocus="" placeholder="Search the guides…" type="search"/><button id="close">Close</button><div id="results"></div></dialog><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const sections=all('section'), nav=$('nav'), modal=$('dialog'), q=$('input'), results=$('#results');
+const el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n};
+const index=[];
+for(const [i,s] of sections.entries()){
+ let title=s.querySelector('h1').textContent,entry;
+ s.prepend(Object.assign(el('div','0'+(i+1)+'  /  '+title),{className:'eyebrow'}));
+ for(const n of s.children){
+ if(n.matches('h1,h2')){
+ entry={title:n.matches('h1')?title:title+' / '+n.textContent,id:n.matches('h1')?s.id:n.id,text:''};index.push(entry)
+ }else if(entry)entry.text+=' '+n.textContent.replace(/\s+/g,' ')
+ }
+}
+for(let p of all('pre')){
+ const b=el('button','Copy'),bar=el('div',p.parentElement.className.match(/language-(\w+)/)?.[1]||'Code');bar.className='bar';bar.append(b);p.before(bar);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(p.innerText.trimEnd());b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(p);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='⌘C / Ctrl+C'}setTimeout(()=>b.textContent='Copy',1900)}
+}
+function search(){
+ results.replaceChildren();let words=q.value.trim().toLowerCase().split(/\s+/);
+ for(const item of index.filter(x=>words.every(w=>(x.title+' '+x.text).toLowerCase().includes(w))).sort((a,b)=>Number(b.title.toLowerCase().includes(words[0]))-Number(a.title.toLowerCase().includes(words[0])))){
+ let a=el('a',item.title),pos=Math.max(0,item.text.toLowerCase().indexOf(words[0])-42);a.href='#'+item.id;a.append(el('span',(pos?'…':'')+item.text.slice(pos,pos+140)));a.onclick=()=>modal.close();results.append(a)
+ }
+ if(!results.children.length) results.textContent='No matches. Try “field”, “index” or “citation”.'
+}
+$('#find').onclick=()=>{modal.showModal();q.select();search()};q.oninput=search;
+$('#close').onclick=()=>modal.close();
+document.onkeydown=e=>{if(!modal.open&&(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))){e.preventDefault();$('#find').click()}else if(modal.open&&e.target===q&&e.key==='Enter'){e.preventDefault();results.firstElementChild?.click()}};
+$('#menu').onclick=()=>nav.classList.toggle('open');nav.onclick=()=>nav.classList.remove('open');
+$('#theme').onclick=()=>{$('#theme').textContent=document.documentElement.classList.toggle('dark')?'Light':'Dark'};
+let last;
+function update(){
+ let s=sections.filter(x=>x.getBoundingClientRect().top<=115).pop()||sections[0];
+ if(last!==s){last=s;all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+s.id));let side=$('aside');side.replaceChildren(el('b','On this page'));for(const h of s.querySelectorAll('h2')){let a=el('a',h.textContent);a.href='#'+h.id;side.append(a)}}
+}
+window.addEventListener('scroll',update,{passive:true});update();
+</script></body></html>
